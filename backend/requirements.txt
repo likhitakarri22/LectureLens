@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+python-dotenv
+youtube-transcript-api
+pydantic
+google-genai
+yt-dlp[default]
+opencv-python-headless
