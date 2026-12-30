@@ -1,39 +1,44 @@
-# 🎓 LectureLens
+# LectureLens 📚
 
-**Turn YouTube lectures into detailed, AI-powered study notes.**
+**Turn YouTube lectures into structured AI-generated study notes.**
 
-LectureLens is an AI-powered learning assistant that transforms YouTube educational videos into structured, easy-to-understand study notes. It helps students save time, understand complex concepts, and revise important topics without repeatedly watching lengthy lectures.
+LectureLens is an AI-powered study assistant that helps students convert educational YouTube lectures into clear, organised study material.
+
+Paste a YouTube lecture link, generate notes, and revise important concepts without manually writing everything down.
 
 ## ✨ Features
 
-- 🎥 **YouTube Integration** – Generate notes from YouTube lecture links.
-- 🤖 **AI-Powered Notes** – Uses Google Gemini to create structured study material.
-- 📝 **Topic-Wise Explanations** – Organizes lecture content into meaningful sections.
-- ⏱️ **Timestamp Navigation** – Jump directly to relevant parts of the video.
-- 🖼️ **Visual Learning** – Includes relevant video screenshots and diagrams when available.
-- 📊 **Structured Content** – Supports tables, formulas, examples, and step-by-step explanations.
-- 📚 **Exam Preparation** – Provides revision summaries and practice questions.
-- 🌐 **Multilingual Lecture Support** – Designed to process lectures with captions in different languages and generate English notes.
+- **AI-Generated Notes:** Convert lecture captions into structured study notes.
+- **Topic-Wise Explanations:** Organise notes into topics with timestamps.
+- **Key Concepts:** Identify important concepts and definitions.
+- **Diagrams & Flowcharts:** Generate Mermaid diagrams to explain processes and working mechanisms when supported by the lecture.
+- **Formulas & Examples:** Organise formulas, worked examples and explanations.
+- **Quick Revision:** Generate summaries and important facts.
+- **Exam Preparation:** Generate MCQs, short-answer, long-answer and application-based questions.
+- **YouTube Timestamps:** Navigate to relevant parts of the original lecture.
 
 ## 🛠️ Tech Stack
 
-**Frontend**
+### Frontend
 - React
 - Vite
 - JavaScript
 - CSS
 
-**Backend**
+### Backend
 - Python
 - FastAPI
-- Uvicorn
-
-**AI Integration**
+- YouTube Transcript API
+- yt-dlp
 - Google Gemini API
 
-**Video Processing**
-- yt-dlp
-- YouTube captions and video frames
+## ⚙️ How It Works
+
+1. Paste an educational YouTube video URL.
+2. LectureLens retrieves available captions.
+3. Gemini analyses the lecture content.
+4. The application generates structured notes, diagrams and revision material.
+5. Review the notes and prepare for exams.
 
 ## 📁 Project Structure
 
@@ -48,17 +53,25 @@ LectureLens/
 │   └── requirements.txt
 │
 ├── frontend/
+│   ├── public/
 │   ├── src/
+│   │   ├── assets/
 │   │   ├── App.jsx
-│   │   ├── App.css
-│   │   └── main.jsx
+│   │   └── App.css
 │   └── package.json
 │
+├── start.bat
 ├── .gitignore
 └── README.md
 ```
 
-## ⚙️ Installation and Setup
+## 🚀 Run Locally
+
+### Prerequisites
+
+- Python
+- Node.js and npm
+- Google Gemini API key
 
 ### 1. Clone the repository
 
@@ -67,9 +80,10 @@ git clone https://github.com/likhitakarri22/LectureLens.git
 cd LectureLens
 ```
 
-### 2. Backend Setup
+### 2. Set up the backend
 
 ```bash
+cd backend
 python -m venv env
 ```
 
@@ -82,72 +96,71 @@ env\Scripts\activate
 Install dependencies:
 
 ```bash
-cd backend
 pip install -r requirements.txt
 ```
+
+### 3. Configure environment variables
 
 Create a `.env` file inside the backend folder:
 
 ```env
 GEMINI_API_KEY=your_gemini_api_key
+GEMINI_MODEL=gemini-3.5-flash-lite
 ```
 
-Start the backend:
+Replace the placeholder with your Gemini API key.
+
+### 4. Start the backend
+
+From the backend directory:
 
 ```bash
 uvicorn main:app --reload --port 8001
 ```
 
-Backend API documentation:
+Backend API:
 
-http://127.0.0.1:8001/docs
+`http://127.0.0.1:8001`
 
-### 3. Frontend Setup
+API documentation:
+
+`http://127.0.0.1:8001/docs`
+
+### 5. Start the frontend
 
 Open another terminal:
 
 ```bash
 cd frontend
 npm install
-```
-
-Configure the frontend API URL using the environment variable expected by the application:
-
-```env
-VITE_API_URL=http://127.0.0.1:8001
-```
-
-Start the frontend:
-
-```bash
 npm run dev
 ```
 
-Open the local URL displayed by Vite in your terminal.
+Open the local frontend URL shown in your terminal, usually:
+
+`http://localhost:5173`
 
 ## 🔐 Environment Variables
 
 | Variable | Description |
 |---|---|
 | `GEMINI_API_KEY` | Google Gemini API key |
-| `VITE_API_URL` | Backend API base URL |
+| `GEMINI_MODEL` | Gemini model used for note generation |
+| `GEMINI_MIN_GAP_SECONDS` | Minimum delay between Gemini requests |
+| `ALLOWED_ORIGINS` | Allowed frontend origins for the backend |
 
-**Important:** Never commit API keys or `.env` files to GitHub.
+Keep your API keys private. Never commit your `.env` file to GitHub.
 
-## 🚀 Future Improvements
+## ⚠️ Notes
 
-- Cloud deployment and public access
-- Improved lecture visual understanding
-- Downloadable study notes
-- More export formats
-- Enhanced revision and quiz features
+- Caption availability depends on the YouTube video.
+- YouTube may temporarily restrict automated caption requests.
+- Gemini availability and API quotas can affect note generation.
+- Diagram detail depends on the information available in the lecture captions.
+- Video-frame analysis may be unavailable when frame processing is skipped.
 
-## 👩‍💻 Author
+## 🎯 Project Goal
 
-**Likhita Karri**
+The goal of LectureLens is to make learning more efficient by transforming lengthy educational lectures into structured, understandable and useful study material.
 
-GitHub: [@likhitakarri22](https://github.com/likhitakarri22)
-
----
-
-*LectureLens – Learn smarter, not longer.*
+**Learn smarter. Revise faster. Study better.**
